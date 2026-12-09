@@ -233,3 +233,19 @@ input[type=range]{flex:1;width:100%;accent-color:var(--tomato)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hero .wrap>p:not(.hand){background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:.5em 1em;box-shadow:3px 3px 0 var(--ink)}
 .dcard ul{line-height:1.3}
+
+/* el plan: un día por pantalla */
+.days{grid-template-columns:1fr 1.05fr}
+.bigplan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45em;font-weight:700;font-size:clamp(1.05rem,1.7vw,1.5rem);line-height:1.25}
+.bigplan li{position:relative;padding-left:1.5em}
+.bigplan li::before{content:"✦";position:absolute;left:0;top:0;color:var(--tomato)}
+.days .hand{font-size:clamp(1.5rem,2.4vw,2.2rem)}
+.dnav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:.3em}
+.ddots{display:inline-flex;gap:7px}
+.ddots i{width:13px;height:13px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}
+.ddots i.on{background:var(--tomato);transform:scale(1.25)}
+.bigpic{position:relative;transform:rotate(1.4deg)}
+.bigpic .media{aspect-ratio:4/3.1;border-radius:28px;box-shadow:10px 10px 0 var(--ink)}
+.bigpic .place{font-size:.85em;left:16px;bottom:16px}
+.bigpic .dbadge{top:-26px;right:-18px;width:clamp(78px,8vw,110px);height:clamp(78px,8vw,110px);font-size:clamp(1rem,1.5vw,1.5rem)}
+@media (max-width:840px){.days{grid-template-columns:1fr}.bigpic .media{aspect-ratio:16/9}}

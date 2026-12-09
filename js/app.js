@@ -34,7 +34,7 @@
   }
   function go(id, o) {
     if (!id || busy || id === cur) return;
-    o = o || {}; var from = cur ? $('#' + cur) : null, to = $('#' + id), prev = cur;
+    o = o || {}; V2.state.back = !!o.back; var from = cur ? $('#' + cur) : null, to = $('#' + id), prev = cur;
     if (prev && V2.hooks[prev] && V2.hooks[prev].leave) V2.hooks[prev].leave();
     function activate() { to.classList.add('on'); to.scrollTop = 0; cur = V2.state.cur = id; hud(); if (V2.hooks[id] && V2.hooks[id].enter) V2.hooks[id].enter(); enterAnim(to); }
     if (calm || !from) { if (from) from.classList.remove('on'); activate(); return; }
@@ -61,6 +61,7 @@
     lx = ly = null;
   }
   V2.go = go;
+  function step(dir) { var h = V2.hooks[cur]; if (!busy && h && h.step && h.step(dir)) return; if (dir > 0) go(nextOf(cur)); else go(prevOf(cur), { back: true }); }
 
   /* ---------- Confeti ---------- */
   var fx = $('#fx'), fc = fx.getContext('2d'), bits = [], fxOn = false;
@@ -222,14 +223,14 @@
   Object.keys(V2.hooks).forEach(function (k) { if (V2.hooks[k].init) V2.hooks[k].init(); });
   document.addEventListener('pointerdown', function (e) { lx = e.clientX; ly = e.clientY; V2.audio.unlock(); }, true);
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (!b) return; var v = b.getAttribute('data-go'); go(v === 'next' ? nextOf(cur) : v); });
-  $('#next').onclick = function () { go(nextOf(cur)); };
-  $('#prev').onclick = function () { go(prevOf(cur), { back: true }); };
+  $('#next').onclick = function () { step(1); };
+  $('#prev').onclick = function () { step(-1); };
   $('#btnMap').onclick = function () { go('globo'); };
   $('#btnSnd').onclick = function () { var on = !V2.audio.on; V2.audio.set(on); this.setAttribute('aria-pressed', on ? 'true' : 'false'); this.textContent = 'Sonido: ' + (on ? 'sí' : 'no'); if (on) sfx('pop'); };
   document.addEventListener('keydown', function (e) {
     if ((e.target && e.target.type === 'range') || $('#trip').classList.contains('on')) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); lx = ly = null; go(nextOf(cur)); }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); lx = ly = null; go(prevOf(cur), { back: true }); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); lx = ly = null; step(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); lx = ly = null; step(-1); }
   });
   go('intro');
 })();

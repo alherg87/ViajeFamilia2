@@ -18,38 +18,39 @@
     return '<div class="media' + (lon ? ' lon' : '') + '"><svg class="art" aria-hidden="true"><use href="#sil-' + (lon ? 'london' : 'marrakech') + '"/></svg><img src="' + V2.IMG[key] + '" alt="' + alt + '" style="object-position:' + pos + '" decoding="async" loading="lazy"><span class="place">' + tag + '</span></div>';
   }
 
-  /* ---------- Carrusel 3D ---------- */
-  function Caro(el) {
-    var key = el.getAttribute('data-caro'), cfg = V2.DAYS[key], n = cfg.days.length, step = 56, st = { rot: 0 }, r = 240;
-    function clamp(v) { return Math.max(-(n - 1) * step, Math.min(0, v)); }
-    var ring = document.createElement('div'); ring.className = 'ring'; el.appendChild(ring);
-    var cards = cfg.days.map(function (d, i) {
-      var c = document.createElement('article'); c.className = 'dcard'; c.style.setProperty('--cb', cfg.bgs[i]); c.style.setProperty('--ac', cfg.ac);
-      c.innerHTML = media(d.img, key === 'londres', d.tag, d.pos, d.tag) + '<span class="dbadge" aria-hidden="true"><small>DÍA</small><b>' + (i + 1) + '</b></span><h3>' + d.d + ': ' + d.t + '</h3><ul>' + d.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="hand">' + d.n + '</p>';
-      ring.appendChild(c); return c;
-    });
-    V2.wire(el);
-    var nav = el.parentNode.querySelector('.caro-nav'), label = $('[data-caro-label]', nav);
-    function apply() { ring.style.transform = 'translateZ(' + (-r) + 'px) rotateY(' + st.rot + 'deg)'; }
-    function idx() { return Math.max(0, Math.min(n - 1, Math.round(-st.rot / step))); }
-    function snap(to) {
-      var target = clamp(to === undefined ? Math.round(st.rot / step) * step : to);
-      gsap.to(st, { rot: target, duration: 0.7, ease: 'back.out(1.3)', onUpdate: apply, onComplete: function () { label.textContent = cfg.days[idx()].d + ' · día ' + (idx() + 1); } });
-      sfx('click');
+  /* ---------- El plan: un día por pantalla ---------- */
+  function Days(id) {
+    var sec = $('#' + id), box = $('.days', sec), key = box.getAttribute('data-days'), cfg = V2.DAYS[key], n = cfg.days.length, i = 0, busy = false;
+    var text = $('.dtext', box), pic = $('.dmedia', box);
+    function title(t) { var w = t.split(' '), last = w.pop(); return w.join(' ') + ' <span class="hl" style="--hl:' + cfg.hl + '">' + last + '</span>'; }
+    function render() {
+      var d = cfg.days[i], dots = '';
+      for (var k = 0; k < n; k++) dots += '<i' + (k === i ? ' class="on"' : '') + '></i>';
+      text.innerHTML = '<span class="stk" style="--sb:#fff">' + d.d + ' · día ' + (i + 1) + ' de ' + n + '</span><h2>' + title(d.t) + '</h2><ul class="bigplan">' + d.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="hand">' + d.n + '</p>' +
+        '<div class="dnav"><button class="btn sm" style="--b:#fff" data-d="-1"' + (i === 0 ? ' disabled' : '') + '>← Día anterior</button><span class="ddots" aria-hidden="true">' + dots + '</span><button class="btn sm" data-d="1"' + (i === n - 1 ? ' disabled' : '') + '>Día siguiente →</button></div>';
+      pic.innerHTML = '<div class="bigpic">' + media(d.img, key === 'londres', d.tag, d.pos, d.tag) + '<span class="dbadge" style="--ac:' + cfg.ac + '" aria-hidden="true"><small>DÍA</small><b>' + (i + 1) + '</b></span></div>';
+      V2.wire(pic); sec.style.setProperty('--bg', cfg.bgs[i]);
     }
-    function layout() { r = ring.offsetWidth * 1.02; cards.forEach(function (c, i) { c.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + r + 'px)'; }); apply(); label.textContent = cfg.days[idx()].d + ' · día ' + (idx() + 1); }
-    var down = null;
-    el.addEventListener('pointerdown', function (e) { down = e.clientX; gsap.killTweensOf(st); });
-    window.addEventListener('pointermove', function (e) { if (down === null) return; st.rot += (e.clientX - down) * 0.22; down = e.clientX; apply(); });
-    window.addEventListener('pointerup', function () { if (down !== null) { down = null; snap(); } });
-    $('[data-caro-prev]', nav).onclick = function () { snap(Math.round(st.rot / step) * step + step); };
-    $('[data-caro-next]', nav).onclick = function () { snap(Math.round(st.rot / step) * step - step); };
-    return { layout: layout, spin: function () { st.rot = -step * 1.6; apply(); gsap.to(st, { rot: 0, duration: 1.4, ease: 'back.out(1.2)', onUpdate: apply }); } };
+    function show(to, dir) {
+      if (busy) return true;
+      if (to < 0 || to >= n) return false;
+      if (V2.calm) { i = to; render(); return true; }
+      busy = true; sfx('click');
+      gsap.timeline({ onComplete: function () { busy = false; } })
+        .to([text, pic], { x: -70 * dir, opacity: 0, duration: 0.22, ease: 'power2.in', stagger: 0.04 })
+        .add(function () { i = to; render(); })
+        .fromTo(pic, { x: 90 * dir, opacity: 0, rotation: 5 * dir }, { x: 0, opacity: 1, rotation: 0, duration: 0.55, ease: 'back.out(1.5)' })
+        .fromTo(text.children, { x: 50 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }, '<0.05')
+        .set([text, pic], { clearProps: 'transform,opacity' });
+      return true;
+    }
+    box.addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b) show(i + (+b.getAttribute('data-d')), +b.getAttribute('data-d')); });
+    return {
+      enter: function () { i = V2.state.back ? n - 1 : 0; render(); if (!V2.calm) { gsap.from(pic, { scale: 0.6, rotation: -6, opacity: 0, duration: 0.7, ease: 'back.out(1.6)', delay: 0.2, clearProps: 'transform,opacity' }); gsap.from(text.children, { y: 26, opacity: 0, duration: 0.45, stagger: 0.07, delay: 0.25, clearProps: 'transform,opacity' }); } },
+      step: function (dir) { return show(i + dir, dir); }
+    };
   }
-  ['m2', 'l2'].forEach(function (id) {
-    var c = null;
-    V2.hooks[id] = { init: function () { c = Caro($('#' + id + ' .caro')); }, enter: function () { c.layout(); c.spin(); } };
-  });
+  ['m2', 'l2'].forEach(function (id) { var d = null; V2.hooks[id] = { init: function () { d = Days(id); }, enter: function () { d.enter(); }, step: function (dir) { return d.step(dir); } }; });
 
   /* ---------- Regateo ---------- */
   (function () {
