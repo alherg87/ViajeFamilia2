@@ -13,7 +13,7 @@ V2.DAYS = {
       p: ['Jardín Majorelle y Museo Yves Saint Laurent', 'Le Jardin Secret y comida larga', 'Siesta o piscina en el riad', 'Cena en el desierto de Agafay'],
       n: 'Ese azul se llama azul Majorelle. Ya podéis presumir.' },
     { d: 'Domingo', t: 'Últimas compras', img: 'm_lanterns', tag: 'Zoco Haddadine', pos: '50% 40%',
-      p: ['Mañana libre en los zocos', 'Comida sin reloj', 'Al aeropuerto en doce minutos'],
+      p: ['Mañana libre en los zocos', 'Comida sin reloj', 'Al aeropuerto en doce minutos', 'Antes: hacer la maleta. Límite, 23 kg'],
       n: 'El domingo se descubre cuánto pesa un tajín.' }
   ] },
   londres: { theme: 'lon', ac: '#E8352B', hl: '#E8352B', bgs: ['#FFD84D', '#8EE3C8', '#FFB3CF', '#D6EAFF'], days: [
@@ -27,7 +27,7 @@ V2.DAYS = {
       p: ['British Museum, a un paseo del hotel', 'Camden o Notting Hill: se elige allí', 'Noche de jazz en Ronnie Scott’s'],
       n: 'En el jazz el único idioma es el saxo.' },
     { d: 'Domingo', t: 'Último té y a casa', img: 'l_tea', tag: 'Afternoon tea', pos: '50% 55%',
-      p: ['Desayuno rico', 'Regent Street, Carnaby y Chinatown', 'Vuelta a casa con buen sabor de boca'],
+      p: ['Desayuno rico', 'Regent Street, Carnaby y Chinatown', 'Vuelta a casa con buen sabor de boca', 'Antes: hacer la maleta. Límite, 23 kg'],
       n: 'Hueco libre en la maleta = hueco para galletas.' }
   ] }
 };
@@ -42,3 +42,4 @@ V2.DEST = {
   marrakech: { name: 'Marrakech', sky: 'linear-gradient(180deg,#FF9F5E 0%,#FFE0C2 100%)', silc: 'rgba(150,60,30,.55)', gr: '#E9A27C', sil: '#sil-marrakech', msg: 'Id buscando las gafas de sol. El camello ya está avisado.' },
   londres: { name: 'Londres', sky: 'linear-gradient(180deg,#8FC2FF 0%,#D9ECFF 100%)', silc: 'rgba(30,43,120,.6)', gr: '#B9CDE6', sil: '#sil-london', msg: 'Id buscando el paraguas. El guardia sigue sin reírse.' }
 };
+V2.GAME = { marrakech: { 1: ['hag', 'm3'], 2: ['desertW', 'm4'], 3: ['packM', 'm5'] }, londres: { 1: ['guardCard', 'l3'], 2: ['jazzW', 'l4'], 3: ['packL', 'l5'] } };

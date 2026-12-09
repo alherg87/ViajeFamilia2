@@ -142,64 +142,6 @@
   <div class="wrap days" data-days="marrakech"><div class="col dtext"></div><div class="col dmedia"></div></div>
 </section>
 
-<section class="scene" id="m3" style="--bg:var(--pink)" aria-label="El regateo">
-  <svg class="doodle float" viewBox="0 0 100 100" style="top:13%;right:5%;width:46px;--dl:-2.5s"><use href="#d-star"/></svg>
-  <div class="wrap">
-    <div class="col">
-      <span class="stk rise">Viernes · en el zoco</span>
-      <h2 data-split>El duelo del <span class="hl" style="--hl:var(--cobalt)">regateo</span></h2>
-      <p class="rise">Una lámpara de latón y un vendedor con mucha más experiencia que vosotros. Tenéis cinco vasos de té de paciencia para cerrar el trato.</p>
-      <p class="hand rise">Regla de oro: regatear con una sonrisa.</p>
-    </div>
-    <div class="card pop" id="hag">
-      <h3>La lámpara cuesta</h3>
-      <div class="price"><span id="hPrice">800</span> dirhams</div>
-      <p class="vend" id="hSay" aria-live="polite">«Para ti, amigo, precio especial.»</p>
-      <div class="teas" aria-label="Paciencia del vendedor">Paciencia <i></i><i></i><i></i><i></i><i></i></div>
-      <label class="offer" for="hOffer">Tu oferta <input type="range" id="hOffer" min="50" max="800" step="10" value="300"><output id="hOut">300 dh</output></label>
-      <div class="acts">
-        <button class="btn sm" id="hGo">Ofrecer</button>
-        <button class="btn sm" style="--b:var(--mint)" id="hLeave">Hacer que te vas</button>
-        <button class="btn sm" style="--b:var(--pink)" id="hLove">«¡Qué bonita!»</button>
-        <button class="btn sm" style="--b:#fff" id="hReset">Otra vez</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="scene" id="m4" style="--bg:var(--lilac)" aria-label="Cena en el desierto">
-  <div class="wrap">
-    <div class="col">
-      <span class="stk rise">Sábado · noche</span>
-      <h2 data-split>Cena en el <span class="hl">desierto</span></h2>
-      <p class="rise">Agafay, a menos de una hora de la ciudad. No tiene dunas de postal: es un desierto de piedra con el Atlas al fondo.</p>
-      <p class="hand rise">Ventaja: no se vuelve con arena en los zapatos.</p>
-      <div class="seg rise" role="group" aria-label="Tipo de cena"><button data-m="priv" aria-pressed="true">Cena privada</button><button data-m="show" aria-pressed="false">Cena con show</button></div>
-      <div class="mode rise" id="mode" aria-live="polite"></div>
-    </div>
-    <div class="col">
-      <div class="sky pop" id="sky"><div class="stars" id="stars"></div><div class="shoot" id="shoot"></div><div class="sun" id="sun"></div><div class="atlas"></div><div class="ground"></div><div class="tent"></div><div class="camel" id="camel" aria-hidden="true">🐪</div><div class="clock" id="clock">20:00</div></div>
-      <label for="hour" style="font-weight:800">Mueve la hora de la tarde</label>
-      <input type="range" id="hour" min="17" max="22" step="0.25" value="20">
-      <p class="hand" id="skySay" aria-live="polite" style="min-height:2.2em;color:var(--ink)"></p>
-    </div>
-  </div>
-</section>
-
-<section class="scene" id="m5" style="--bg:#FFE4CF" aria-label="La maleta de vuelta de Marrakech">
-  <div class="wrap">
-    <div class="col">
-      <span class="stk rise" style="--sb:var(--mint)">Domingo · últimas compras</span>
-      <h2 data-split>Haz la <span class="hl">maleta</span></h2>
-      <p class="rise">Arrastrad las compras y soltadlas dentro. Límite de la aerolínea: 23 kg.</p>
-      <div class="meter" data-meter="marrakech"><i></i></div>
-      <p class="hand" data-say="marrakech" aria-live="polite" style="min-height:2.2em"></p>
-      <div class="rise"><button class="btn sm" style="--b:#fff" data-repack="marrakech">Vaciar la maleta</button></div>
-    </div>
-    <div class="pack pop" data-pack="marrakech"></div>
-  </div>
-</section>
-
 <!-- LONDRES -->
 <section class="scene hero" id="l1" style="--bg:#D6EAFF" aria-label="Londres">
   <canvas id="rain" aria-hidden="true"></canvas>
@@ -217,69 +159,6 @@
 
 <section class="scene" id="l2" style="--bg:var(--butter)" aria-label="El plan de Londres">
   <div class="wrap days" data-days="londres"><div class="col dtext"></div><div class="col dmedia"></div></div>
-</section>
-
-<section class="scene" id="l3" style="--bg:var(--mint)" aria-label="El guardia de Buckingham">
-  <svg class="doodle float" viewBox="0 0 100 90" style="top:13%;right:5%;width:50px;--dl:-2.5s"><use href="#d-heart"/></svg>
-  <div class="wrap">
-    <div class="col">
-      <span class="stk rise">Viernes · Buckingham Palace</span>
-      <h2 data-split>Pilla al <span class="hl" style="--hl:var(--cobalt)">guardia</span></h2>
-      <p class="rise">No puede reírse ni moverse. Pero parpadea. Pulsad «¡Ahora!» justo cuando lo haga. Ojo: a veces solo mueve el bigote para despistar.</p>
-      <p class="hand rise">Tres intentos. La reina no mira.</p>
-    </div>
-    <div class="card pop" id="guardCard" style="align-items:center;text-align:center">
-      <svg class="guard" id="guard" viewBox="0 0 200 230" aria-label="Guardia real">
-        <ellipse cx="100" cy="222" rx="60" ry="7" fill="rgba(36,23,46,.18)"/>
-        <path d="M40 228q0-52 60-52t60 52z" fill="#E8352B" stroke="#24172E" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M100 178v50M84 200h32" stroke="#FFD84D" stroke-width="6" stroke-linecap="round"/>
-        <rect x="60" y="88" width="80" height="92" rx="34" fill="#FFE1C8" stroke="#24172E" stroke-width="6"/>
-        <path d="M52 110V62q0-48 48-48t48 48v48q-48-14-96 0z" fill="#24172E"/>
-        <path d="M62 150q38 34 76 0" fill="none" stroke="#FFD84D" stroke-width="6" stroke-linecap="round"/>
-        <g class="lid" id="gEyes"><ellipse cx="82" cy="128" rx="6.5" ry="8" fill="#24172E"/><ellipse cx="118" cy="128" rx="6.5" ry="8" fill="#24172E"/></g>
-        <path id="gTache" d="M82 150q9-9 18 0q9-9 18 0q-9 9-18 2q-9 7-18-2z" fill="#24172E" style="transform-box:fill-box;transform-origin:center"/>
-      </svg>
-      <p class="vend" id="gSay" aria-live="polite" style="width:100%">Pulsa «Empezar» y no le quites ojo.</p>
-      <div class="score" id="gScore"><i>—</i><i>—</i><i>—</i></div>
-      <div class="acts" style="justify-content:center"><button class="btn" style="--b:var(--tomato);--f:#fff" id="gNow">Empezar</button></div>
-    </div>
-  </div>
-</section>
-
-<section class="scene" id="l4" style="--bg:#A9D4FF" aria-label="Jazz en el Soho">
-  <div class="wrap">
-    <div class="col">
-      <span class="stk rise">Sábado · noche</span>
-      <h2 data-split>Jazz en el <span class="hl" style="--hl:var(--red)">Soho</span></h2>
-      <p class="rise">La noche especial: Ronnie Scott’s, el club de jazz más famoso de Londres, a un paseo del hotel. Subid músicos al escenario: suenan de verdad.</p>
-      <p class="hand rise">Aquí el único idioma es el saxo.</p>
-      <p class="rise" style="font-size:.85em">El cartel de abril aún no ha salido. Mientras tanto, tocáis vosotros.</p>
-    </div>
-    <div class="col">
-      <div class="marq pop" id="marq"><div><small>Esta noche en Ronnie Scott’s</small><b id="marqB">Silencio en la sala</b><span id="marqS">elige quién sube al escenario</span></div></div>
-      <div class="band pop" id="band" role="group" aria-label="Músicos">
-        <button data-i="bass" aria-pressed="false"><span>🎻</span>Contrabajo</button>
-        <button data-i="drums" aria-pressed="false"><span>🥁</span>Batería</button>
-        <button data-i="piano" aria-pressed="false"><span>🎹</span>Piano</button>
-        <button data-i="sax" aria-pressed="false"><span>🎷</span>Saxo</button>
-        <button data-i="trumpet" aria-pressed="false"><span>🎺</span>Trompeta</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="scene" id="l5" style="--bg:var(--lilac)" aria-label="La maleta de vuelta de Londres">
-  <div class="wrap">
-    <div class="col">
-      <span class="stk rise" style="--sb:var(--mint)">Domingo · último té</span>
-      <h2 data-split>Haz la <span class="hl" style="--hl:var(--red)">maleta</span></h2>
-      <p class="rise">Regent Street, Carnaby, Chinatown… y a ver cómo cabe todo. Límite: 23 kg.</p>
-      <div class="meter" data-meter="londres"><i></i></div>
-      <p class="hand" data-say="londres" aria-live="polite" style="min-height:2.2em"></p>
-      <div class="rise"><button class="btn sm" style="--b:#fff" data-repack="londres">Vaciar la maleta</button></div>
-    </div>
-    <div class="pack pop" data-pack="londres"></div>
-  </div>
 </section>
 
 <!-- EL DUELO FINAL -->
@@ -302,6 +181,74 @@
         <p class="fine rise">Feliz Navidad. Con mucho cariño, Alberto y Bea. P.D.: la maleta la hacéis vosotros.<br>Fotografías: Wikimedia Commons · licencias Creative Commons. Mapa: world.geo.json. Animación: GSAP. Física: Matter.js.</p>
   </div>
 </section>
+
+<!-- Juegos: cada uno se coloca dentro de la pantalla de su día -->
+<div id="widgets" hidden>
+  <div class="card gamew" id="hag">
+    <h3>El duelo del regateo</h3>
+    <p class="mini">Una lámpara de latón y cinco vasos de té de paciencia para cerrar el trato.</p>
+    <div class="price"><span id="hPrice">800</span> dirhams</div>
+    <p class="vend" id="hSay" aria-live="polite">«Para ti, amigo, precio especial.»</p>
+    <div class="teas" aria-label="Paciencia del vendedor">Paciencia <i></i><i></i><i></i><i></i><i></i></div>
+    <label class="offer" for="hOffer">Tu oferta <input type="range" id="hOffer" min="50" max="800" step="10" value="300"><output id="hOut">300 dh</output></label>
+    <div class="acts">
+      <button class="btn sm" id="hGo">Ofrecer</button>
+      <button class="btn sm" style="--b:var(--mint)" id="hLeave">Hacer que te vas</button>
+      <button class="btn sm" style="--b:var(--pink)" id="hLove">«¡Qué bonita!»</button>
+      <button class="btn sm" style="--b:#fff" id="hReset">Otra vez</button>
+    </div>
+  </div>
+
+  <div class="gamew" id="desertW">
+    <div class="sky" id="sky"><div class="stars" id="stars"></div><div class="shoot" id="shoot"></div><div class="sun" id="sun"></div><div class="atlas"></div><div class="ground"></div><div class="tent"></div><div class="camel" id="camel" aria-hidden="true">🐪</div><div class="clock" id="clock">20:00</div></div>
+    <label for="hour" class="mini" style="font-weight:800">La cena en el desierto: mueve la hora</label>
+    <input type="range" id="hour" min="17" max="22" step="0.25" value="20">
+    <p class="hand" id="skySay" aria-live="polite" style="min-height:2.1em;color:var(--ink);font-size:1.35em"></p>
+    <div class="seg" role="group" aria-label="Tipo de cena"><button data-m="priv" aria-pressed="true">Cena privada</button><button data-m="show" aria-pressed="false">Cena con show</button></div>
+    <div class="mode mini" id="mode" aria-live="polite"></div>
+  </div>
+
+  <div class="gamew" id="packM">
+    <div class="pack" data-pack="marrakech"></div>
+    <div class="meter" data-meter="marrakech"><i></i></div>
+    <div class="packrow"><p class="hand" data-say="marrakech" aria-live="polite"></p><button class="btn sm" style="--b:#fff" data-repack="marrakech">Vaciar</button></div>
+  </div>
+
+  <div class="card gamew" id="guardCard" style="align-items:center;text-align:center">
+    <h3>Pilla al guardia parpadeando</h3>
+    <svg class="guard" id="guard" viewBox="0 0 200 230" aria-label="Guardia real">
+      <ellipse cx="100" cy="222" rx="60" ry="7" fill="rgba(36,23,46,.18)"/>
+      <path d="M40 228q0-52 60-52t60 52z" fill="#E8352B" stroke="#24172E" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M100 178v50M84 200h32" stroke="#FFD84D" stroke-width="6" stroke-linecap="round"/>
+      <rect x="60" y="88" width="80" height="92" rx="34" fill="#FFE1C8" stroke="#24172E" stroke-width="6"/>
+      <path d="M52 110V62q0-48 48-48t48 48v48q-48-14-96 0z" fill="#24172E"/>
+      <path d="M62 150q38 34 76 0" fill="none" stroke="#FFD84D" stroke-width="6" stroke-linecap="round"/>
+      <g class="lid" id="gEyes"><ellipse cx="82" cy="128" rx="6.5" ry="8" fill="#24172E"/><ellipse cx="118" cy="128" rx="6.5" ry="8" fill="#24172E"/></g>
+      <path id="gTache" d="M82 150q9-9 18 0q9-9 18 0q-9 9-18 2q-9 7-18-2z" fill="#24172E" style="transform-box:fill-box;transform-origin:center"/>
+    </svg>
+    <p class="vend" id="gSay" aria-live="polite" style="width:100%">No puede reírse ni moverse, pero parpadea. Pulsa «Empezar» y no le quites ojo.</p>
+    <div class="score" id="gScore"><i>—</i><i>—</i><i>—</i></div>
+    <div class="acts" style="justify-content:center"><button class="btn" style="--b:var(--tomato);--f:#fff" id="gNow">Empezar</button></div>
+  </div>
+
+  <div class="gamew" id="jazzW">
+    <div class="marq" id="marq"><div><small>Esta noche en Ronnie Scott’s</small><b id="marqB">Silencio en la sala</b><span id="marqS">elige quién sube al escenario</span></div></div>
+    <div class="band" id="band" role="group" aria-label="Músicos">
+      <button data-i="bass" aria-pressed="false"><span>🎻</span>Contrabajo</button>
+      <button data-i="drums" aria-pressed="false"><span>🥁</span>Batería</button>
+      <button data-i="piano" aria-pressed="false"><span>🎹</span>Piano</button>
+      <button data-i="sax" aria-pressed="false"><span>🎷</span>Saxo</button>
+      <button data-i="trumpet" aria-pressed="false"><span>🎺</span>Trompeta</button>
+    </div>
+    <p class="mini" style="text-align:center">Suenan de verdad. El cartel de abril aún no ha salido: mientras tanto, tocáis vosotros.</p>
+  </div>
+
+  <div class="gamew" id="packL">
+    <div class="pack" data-pack="londres"></div>
+    <div class="meter" data-meter="londres"><i></i></div>
+    <div class="packrow"><p class="hand" data-say="londres" aria-live="polite"></p><button class="btn sm" style="--b:#fff" data-repack="londres">Vaciar</button></div>
+  </div>
+</div>
 </main>
 
 <nav id="nav" aria-label="Navegación">

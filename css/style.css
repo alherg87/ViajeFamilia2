@@ -249,3 +249,13 @@ input[type=range]{flex:1;width:100%;accent-color:var(--tomato)}
 .bigpic .place{font-size:.85em;left:16px;bottom:16px}
 .bigpic .dbadge{top:-26px;right:-18px;width:clamp(78px,8vw,110px);height:clamp(78px,8vw,110px);font-size:clamp(1rem,1.5vw,1.5rem)}
 @media (max-width:840px){.days{grid-template-columns:1fr}.bigpic .media{aspect-ratio:16/9}}
+
+/* juego dentro de la pantalla del día */
+.gamew{display:flex;flex-direction:column;gap:.7em;min-width:0;width:100%}
+.mini{font-size:.85em;max-width:none}
+.packrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.packrow .hand{font-size:1.3em;min-height:1.1em}
+.thumb .media{aspect-ratio:16/6;max-height:20vh;border-radius:18px;box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.2deg)}
+@media (max-height:880px){.thumb{display:none}}
+#desertW .sky{aspect-ratio:16/8.4}
+#guardCard .guard{width:min(170px,40vw)}

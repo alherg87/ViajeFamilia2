@@ -8,12 +8,12 @@
   var cur = null, busy = false, lx = null, ly = null;
 
   /* Recorrido de cada capítulo: cada juego va justo después de su día */
-  var CH = { m: [['m1'], ['m2', 0], ['m2', 1], ['m3'], ['m2', 2], ['m4'], ['m2', 3], ['m5']], l: [['l1'], ['l2', 0], ['l2', 1], ['l3'], ['l2', 2], ['l4'], ['l2', 3], ['l5']] };
+  var CH = { m: [['m1'], ['m2', 0], ['m2', 1], ['m2', 2], ['m2', 3]], l: [['l1'], ['l2', 0], ['l2', 1], ['l2', 2], ['l2', 3]] };
   var LABEL = { m2: 'Día siguiente →', l2: 'Día siguiente →', m3: 'Al zoco, a regatear →', m4: 'Al desierto →', m5: 'A hacer la maleta →', l3: 'A Buckingham →', l4: 'Al club de jazz →', l5: 'A hacer la maleta →' };
   var pos = 0;
   function chap(id) { return /^[ml]\d$/.test(id || '') ? id[0] : null; }
   function locate(id, day) { var list = CH[chap(id)]; for (var i = 0; i < list.length; i++) if (list[i][0] === id && (list[i][1] === undefined || list[i][1] === (day || 0))) return i; return 0; }
-  V2.nextLabel = function () { var c = chap(cur), t = c && CH[c][pos + 1]; return t ? LABEL[t[0]] : 'Siguiente →'; };
+  V2.nextLabel = function () { var c = chap(cur), t = c && CH[c][pos + 1], v = V2.state.visited; if (t) return LABEL[t[0]]; return (c === 'm' ? v.l : v.m) ? 'A votar →' : 'Ver el otro destino →'; };
   function nextOf(id) {
     var v = V2.state.visited;
     if (id === 'intro') return 'vale'; if (id === 'vale') return 'globo'; if (id === 'duelo') return null;

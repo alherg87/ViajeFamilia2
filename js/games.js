@@ -21,15 +21,21 @@
   /* ---------- El plan: un día por pantalla ---------- */
   function Days(id) {
     var sec = $('#' + id), box = $('.days', sec), key = box.getAttribute('data-days'), cfg = V2.DAYS[key], n = cfg.days.length, i = 0, busy = false;
-    var text = $('.dtext', box), pic = $('.dmedia', box);
+    var text = $('.dtext', box), pic = $('.dmedia', box), game = null;
+    function leaveGame() { if (!game) return; var h = V2.hooks[game[1]]; if (h && h.leave) h.leave(); $('#widgets').appendChild($('#' + game[0])); game = null; }
     function title(t) { var w = t.split(' '), last = w.pop(); return w.join(' ') + ' <span class="hl" style="--hl:' + cfg.hl + '">' + last + '</span>'; }
     function render() {
       var d = cfg.days[i], dots = '';
       for (var k = 0; k < n; k++) dots += '<i' + (k === i ? ' class="on"' : '') + '></i>';
       text.innerHTML = '<span class="stk" style="--sb:#fff">' + d.d + ' · día ' + (i + 1) + ' de ' + n + '</span><h2>' + title(d.t) + '</h2><ul class="bigplan">' + d.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="hand">' + d.n + '</p>' +
         '<div class="dnav"><span class="ddots" aria-hidden="true">' + dots + '</span><button class="btn sm" data-go="next">' + V2.nextLabel() + '</button></div>';
-      pic.innerHTML = '<div class="bigpic">' + media(d.img, key === 'londres', d.tag, d.pos, d.tag) + '<span class="dbadge" style="--ac:' + cfg.ac + '" aria-hidden="true"><small>DÍA</small><b>' + (i + 1) + '</b></span></div>';
-      V2.wire(pic);
+      leaveGame(); var g = V2.GAME[key][i];
+      if (g) {
+        text.insertAdjacentHTML('beforeend', '<div class="thumb">' + media(d.img, key === 'londres', d.tag, d.pos, d.tag) + '</div>');
+        pic.innerHTML = ''; pic.appendChild($('#' + g[0])); game = g;
+        var h = V2.hooks[g[1]]; if (h && h.enter) h.enter();
+      } else pic.innerHTML = '<div class="bigpic">' + media(d.img, key === 'londres', d.tag, d.pos, d.tag) + '<span class="dbadge" style="--ac:' + cfg.ac + '" aria-hidden="true"><small>DÍA</small><b>' + (i + 1) + '</b></span></div>';
+      V2.wire(box);
     }
     function show(to, dir) {
       if (busy || to < 0 || to >= n) return false;
@@ -44,10 +50,10 @@
     }
     return {
       enter: function () { i = V2.state.day || 0; render(); gsap.set(sec, { backgroundColor: cfg.bgs[i] }); if (!V2.calm) { gsap.from(pic, { scale: 0.6, rotation: -6, opacity: 0, duration: 0.7, ease: 'back.out(1.6)', delay: 0.2, clearProps: 'transform,opacity' }); gsap.from(text.children, { y: 26, opacity: 0, duration: 0.45, stagger: 0.07, delay: 0.25, clearProps: 'transform,opacity' }); } },
-      show: show
+      show: show, leave: leaveGame
     };
   }
-  ['m2', 'l2'].forEach(function (id) { var d = null; V2.hooks[id] = { init: function () { d = Days(id); }, enter: function () { d.enter(); }, show: function (to, dir) { return d.show(to, dir); } }; });
+  ['m2', 'l2'].forEach(function (id) { var d = null; V2.hooks[id] = { init: function () { d = Days(id); }, enter: function () { d.enter(); }, leave: function () { d.leave(); }, show: function (to, dir) { return d.show(to, dir); } }; });
 
   /* ---------- Regateo ---------- */
   (function () {
@@ -155,7 +161,7 @@
     }
     V2.hooks.l3 = {
       init: function () { $('#gNow').onclick = press; $('#guard').onclick = function () { if (st.on) press(); }; },
-      leave: function () { clear(); st.on = false; st.armed = false; $('#gNow').textContent = 'Empezar'; say('Pulsa «Empezar» y no le quites ojo.'); }
+      leave: function () { clear(); st.on = false; st.armed = false; $('#gNow').textContent = 'Empezar'; say('No puede reírse ni moverse, pero parpadea. Pulsa «Empezar» y no le quites ojo.'); }
     };
   })();
 
@@ -165,7 +171,7 @@
     function label() {
       var on = $$('#band button[aria-pressed="true"]').map(function (b) { return names[b.getAttribute('data-i')]; });
       $('#marqB').textContent = on.length === 0 ? 'Silencio en la sala' : on.length === 1 ? 'Solo de ' + on[0] : ['', '', 'Dúo', 'Trío', 'Cuarteto', 'Quinteto'][on.length];
-      $('#marqS').textContent = on.length === 0 ? 'elige quién sube al escenario' : on.length === 5 ? 'la sala en pie. Papá marca el ritmo con el pie.' : on.join(' · ');
+      $('#marqS').textContent = on.length === 0 ? 'elige quién sube al escenario' : on.length === 1 ? 'que alguien le acompañe' : on.length === 5 ? 'la sala en pie. Papá marca el ritmo con el pie.' : on.join(' · ');
     }
     function loop() {
       if (!live) return; var J = V2.audio.jazz, now = J.now();
