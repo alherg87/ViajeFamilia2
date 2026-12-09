@@ -27,29 +27,27 @@
       var d = cfg.days[i], dots = '';
       for (var k = 0; k < n; k++) dots += '<i' + (k === i ? ' class="on"' : '') + '></i>';
       text.innerHTML = '<span class="stk" style="--sb:#fff">' + d.d + ' · día ' + (i + 1) + ' de ' + n + '</span><h2>' + title(d.t) + '</h2><ul class="bigplan">' + d.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="hand">' + d.n + '</p>' +
-        '<div class="dnav"><button class="btn sm" style="--b:#fff" data-d="-1"' + (i === 0 ? ' disabled' : '') + '>← Día anterior</button><span class="ddots" aria-hidden="true">' + dots + '</span><button class="btn sm" data-d="1"' + (i === n - 1 ? ' disabled' : '') + '>Día siguiente →</button></div>';
+        '<div class="dnav"><span class="ddots" aria-hidden="true">' + dots + '</span><button class="btn sm" data-go="next">' + V2.nextLabel() + '</button></div>';
       pic.innerHTML = '<div class="bigpic">' + media(d.img, key === 'londres', d.tag, d.pos, d.tag) + '<span class="dbadge" style="--ac:' + cfg.ac + '" aria-hidden="true"><small>DÍA</small><b>' + (i + 1) + '</b></span></div>';
       V2.wire(pic);
     }
     function show(to, dir) {
-      if (busy) return true;
-      if (to < 0 || to >= n) return false;
-      if (V2.calm) { i = to; render(); gsap.set(sec, { backgroundColor: cfg.bgs[i] }); return true; }
+      if (busy || to < 0 || to >= n) return false;
+      if (V2.calm) { i = to; V2.state.day = to; render(); V2.hud(); gsap.set(sec, { backgroundColor: cfg.bgs[i] }); return true; }
       busy = true; sfx('click');
       gsap.timeline({ onComplete: function () { busy = false; } })
         .to([text, pic], { x: -60 * dir, opacity: 0, duration: 0.2, ease: 'power2.in' })
-        .add(function () { i = to; render(); })
+        .add(function () { i = to; V2.state.day = to; render(); V2.hud(); })
         .to(sec, { backgroundColor: cfg.bgs[to], duration: 0.45, ease: 'power1.out' }, '>')
         .fromTo([pic, text], { x: 60 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out', stagger: 0.07, clearProps: 'transform,opacity' }, '<');
       return true;
     }
-    box.addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b) show(i + (+b.getAttribute('data-d')), +b.getAttribute('data-d')); });
     return {
-      enter: function () { i = V2.state.back ? n - 1 : 0; render(); gsap.set(sec, { backgroundColor: cfg.bgs[i] }); if (!V2.calm) { gsap.from(pic, { scale: 0.6, rotation: -6, opacity: 0, duration: 0.7, ease: 'back.out(1.6)', delay: 0.2, clearProps: 'transform,opacity' }); gsap.from(text.children, { y: 26, opacity: 0, duration: 0.45, stagger: 0.07, delay: 0.25, clearProps: 'transform,opacity' }); } },
-      step: function (dir) { return show(i + dir, dir); }
+      enter: function () { i = V2.state.day || 0; render(); gsap.set(sec, { backgroundColor: cfg.bgs[i] }); if (!V2.calm) { gsap.from(pic, { scale: 0.6, rotation: -6, opacity: 0, duration: 0.7, ease: 'back.out(1.6)', delay: 0.2, clearProps: 'transform,opacity' }); gsap.from(text.children, { y: 26, opacity: 0, duration: 0.45, stagger: 0.07, delay: 0.25, clearProps: 'transform,opacity' }); } },
+      show: show
     };
   }
-  ['m2', 'l2'].forEach(function (id) { var d = null; V2.hooks[id] = { init: function () { d = Days(id); }, enter: function () { d.enter(); }, step: function (dir) { return d.step(dir); } }; });
+  ['m2', 'l2'].forEach(function (id) { var d = null; V2.hooks[id] = { init: function () { d = Days(id); }, enter: function () { d.enter(); }, show: function (to, dir) { return d.show(to, dir); } }; });
 
   /* ---------- Regateo ---------- */
   (function () {

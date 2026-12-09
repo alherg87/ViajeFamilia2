@@ -7,22 +7,38 @@
   var VEIL = { m1: ['#E2683C', '#fff', 'Rumbo a', 'Marrakech'], l1: ['#E8352B', '#fff', 'Rumbo a', 'Londres'], duelo: ['#FFD84D', '#24172E', 'Y ahora…', '¿Dónde nos vamos?'], globo: ['#A9D4FF', '#24172E', 'De vuelta al', 'mapa'] };
   var cur = null, busy = false, lx = null, ly = null;
 
+  /* Recorrido de cada capítulo: cada juego va justo después de su día */
+  var CH = { m: [['m1'], ['m2', 0], ['m2', 1], ['m3'], ['m2', 2], ['m4'], ['m2', 3], ['m5']], l: [['l1'], ['l2', 0], ['l2', 1], ['l3'], ['l2', 2], ['l4'], ['l2', 3], ['l5']] };
+  var LABEL = { m2: 'Día siguiente →', l2: 'Día siguiente →', m3: 'Al zoco, a regatear →', m4: 'Al desierto →', m5: 'A hacer la maleta →', l3: 'A Buckingham →', l4: 'Al club de jazz →', l5: 'A hacer la maleta →' };
+  var pos = 0;
+  function chap(id) { return /^[ml]\d$/.test(id || '') ? id[0] : null; }
+  function locate(id, day) { var list = CH[chap(id)]; for (var i = 0; i < list.length; i++) if (list[i][0] === id && (list[i][1] === undefined || list[i][1] === (day || 0))) return i; return 0; }
+  V2.nextLabel = function () { var c = chap(cur), t = c && CH[c][pos + 1]; return t ? LABEL[t[0]] : 'Siguiente →'; };
   function nextOf(id) {
     var v = V2.state.visited;
     if (id === 'intro') return 'vale'; if (id === 'vale') return 'globo'; if (id === 'duelo') return null;
     if (id === 'globo') return !v.m ? 'm1' : !v.l ? 'l1' : 'duelo';
-    if (id === 'm5') return v.l ? 'duelo' : 'globo'; if (id === 'l5') return v.m ? 'duelo' : 'globo';
-    return id[0] + (+id[1] + 1);
+    return null;
   }
-  function prevOf(id) {
-    if (id === 'intro') return null; if (id === 'vale') return 'intro'; if (id === 'globo') return 'vale';
-    if (id === 'm1' || id === 'l1' || id === 'duelo') return 'globo';
-    return id[0] + (+id[1] - 1);
+  function prevOf(id) { return id === 'vale' ? 'intro' : id === 'globo' ? 'vale' : id === 'duelo' ? 'globo' : null; }
+  function step(dir) {
+    if (busy) return;
+    var c = chap(cur);
+    if (!c) { if (dir > 0) go(nextOf(cur)); else go(prevOf(cur), { back: true }); return; }
+    var list = CH[c], np = pos + dir, v = V2.state.visited;
+    if (np < 0) { go('globo', { back: true }); return; }
+    if (np >= list.length) { v[c] = true; go(v.m && v.l ? 'duelo' : 'globo'); return; }
+    var t = list[np];
+    if (t[0] === cur) { if (V2.hooks[cur].show(t[1], dir)) pos = np; return; }
+    go(t[0], { back: dir < 0, day: t[1] });
   }
   function hud() {
-    $('#where').textContent = NAMES[cur]; $('#prev').disabled = cur === 'intro'; $('#next').disabled = cur === 'duelo';
+    var name = NAMES[cur], c = chap(cur);
+    if (cur === 'm2' || cur === 'l2') name = (c === 'm' ? 'Marrakech' : 'Londres') + ' · ' + V2.DAYS[c === 'm' ? 'marrakech' : 'londres'].days[V2.state.day || 0].d.toLowerCase();
+    $('#where').textContent = name; $('#prev').disabled = cur === 'intro'; $('#next').disabled = cur === 'duelo';
     if (cur === 'm5') V2.state.visited.m = true; if (cur === 'l5') V2.state.visited.l = true;
   }
+  V2.hud = hud;
   function enterAnim(sc) {
     if (calm) return;
     var tl = gsap.timeline();
@@ -34,7 +50,7 @@
   }
   function go(id, o) {
     if (!id || busy || id === cur) return;
-    o = o || {}; V2.state.back = !!o.back; var from = cur ? $('#' + cur) : null, to = $('#' + id), prev = cur;
+    o = o || {}; V2.state.back = !!o.back; V2.state.day = o.day || 0; if (chap(id)) pos = locate(id, o.day); var from = cur ? $('#' + cur) : null, to = $('#' + id), prev = cur;
     if (prev && V2.hooks[prev] && V2.hooks[prev].leave) V2.hooks[prev].leave();
     function activate() { to.classList.add('on'); to.scrollTop = 0; cur = V2.state.cur = id; hud(); if (V2.hooks[id] && V2.hooks[id].enter) V2.hooks[id].enter(); enterAnim(to); }
     if (calm || !from) { if (from) from.classList.remove('on'); activate(); return; }
@@ -61,7 +77,6 @@
     lx = ly = null;
   }
   V2.go = go;
-  function step(dir) { var h = V2.hooks[cur]; if (!busy && h && h.step && h.step(dir)) return; if (dir > 0) go(nextOf(cur)); else go(prevOf(cur), { back: true }); }
 
   /* ---------- Confeti ---------- */
   var fx = $('#fx'), fc = fx.getContext('2d'), bits = [], fxOn = false;
@@ -222,7 +237,7 @@
   V2.wire(document);
   Object.keys(V2.hooks).forEach(function (k) { if (V2.hooks[k].init) V2.hooks[k].init(); });
   document.addEventListener('pointerdown', function (e) { lx = e.clientX; ly = e.clientY; V2.audio.unlock(); }, true);
-  document.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (!b) return; var v = b.getAttribute('data-go'); go(v === 'next' ? nextOf(cur) : v); });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (!b) return; var v = b.getAttribute('data-go'); if (v === 'next') step(1); else go(v); });
   $('#next').onclick = function () { step(1); };
   $('#prev').onclick = function () { step(-1); };
   $('#btnMap').onclick = function () { go('globo'); };
