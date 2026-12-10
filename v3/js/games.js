@@ -25,16 +25,16 @@
     function leaveGame() { if (!game) return; var h = V2.hooks[game[1]]; if (h && h.leave) h.leave(); $('#widgets').appendChild($('#' + game[0])); game = null; }
     function title(t) { var w = t.split(' '), last = w.pop(); return w.join(' ') + ' <span class="hl" style="--hl:' + cfg.hl + '">' + last + '</span>'; }
     function render() {
-      var d = cfg.days[i], dots = '';
+      var d = cfg.days[i], dots = '', L = key === 'londres' ? '-l' : '';
       for (var k = 0; k < n; k++) dots += '<i' + (k === i ? ' class="on"' : '') + '></i>';
-      text.innerHTML = '<span class="stk" style="--sb:#fff">' + d.d + ' · día ' + (i + 1) + ' de ' + n + '</span><h2>' + title(d.t) + '</h2><div class="say bea"><img class="who" src="img/bea-b.png" alt="Bea"><div class="bub"><b class="nm">Bea</b><p>' + d.b + '</p><ul class="bigplan">' + d.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
-        '<div class="say alb"><div class="bub"><b class="nm">Alberto</b><p class="hand">' + d.n + '</p></div><img class="who" src="img/alberto-b.png" alt="Alberto"></div>' +
+      text.innerHTML = '<span class="stk" style="--sb:#fff">' + d.d + ' · día ' + (i + 1) + ' de ' + n + '</span><h2>' + title(d.t) + '</h2><div class="say bea"><img class="who" src="img/bea' + L + '-b.png" alt="Bea"><div class="bub"><b class="nm">Bea</b><p>' + d.b + '</p><ul class="bigplan">' + d.p.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
+        '<div class="say alb"><div class="bub"><b class="nm">Alberto</b><p class="hand">' + d.n + '</p></div><img class="who" src="img/alberto' + L + '-b.png" alt="Alberto"></div>' +
         '<div class="dnav"><span class="ddots" aria-hidden="true">' + dots + '</span><button class="btn sm" data-go="next">' + V2.nextLabel() + '</button></div>';
       leaveGame(); var g = V2.GAME[key][i];
       if (g) {
         pic.innerHTML = ''; pic.appendChild($('#' + g[0])); game = g;
         var h = V2.hooks[g[1]]; if (h && h.enter) h.enter();
-      } else pic.innerHTML = '<div class="bigpic">' + media(d.img, key === 'londres', d.tag, d.pos, d.tag) + '<span class="dbadge" style="--ac:' + cfg.ac + '" aria-hidden="true"><small>DÍA</small><b>' + (i + 1) + '</b></span></div>';
+      } else pic.innerHTML = '<div class="bigpic">' + media(d.img, key === 'londres', d.tag, d.pos, d.tag) + '<span class="dbadge" style="--ac:' + cfg.ac + '" aria-hidden="true"><small>DÍA</small><b>' + (i + 1) + '</b></span><span class="inpic"><img src="img/mama' + L + '.png" alt="Mamá"><img src="img/papa' + L + '.png" alt="Papá"><em>' + (L ? 'Sus Majestades ya han llegado' : 'Recién llegados y ya de paseo') + '</em></span></div>';
       V2.wire(box); talk();
     }
     var ttl = null;

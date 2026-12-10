@@ -308,3 +308,27 @@ img.ava{object-fit:cover;object-position:50% 8%;border-radius:50%;border:2.5px s
 .duo .fb .bub::after{left:auto;right:-11px;border:3px solid var(--ink);border-bottom:0;border-left:0}
 .duo .fa .bub::after{right:auto;left:-11px;border:3px solid var(--ink);border-top:0;border-right:0}
 .duo .fb{left:1.5%}.duo .fa{right:1.5%}
+
+/* v3 · el reparto y los padres */
+.castw{gap:.7em}
+.cast{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,30px);width:100%}
+.cc{display:flex;flex-direction:column;align-items:center;gap:.3em;width:clamp(130px,17vw,250px);text-align:center;transform:rotate(var(--tilt))}
+.cc img{height:clamp(150px,36vh,400px);width:auto;filter:drop-shadow(4px 4px 0 var(--ink))}
+.cc.big{width:clamp(150px,20vw,300px)}.cc.big img{height:clamp(190px,46vh,520px)}
+.cc .stk{font-size:.8rem;margin-top:-.9em;position:relative}
+.cc strong{font-size:clamp(1rem,1.5vw,1.4rem);line-height:1.1}
+.cc span{font-weight:600;font-size:clamp(.8rem,1.05vw,1rem);line-height:1.2;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:.3em .6em;box-shadow:3px 3px 0 var(--ink)}
+.inpic{position:absolute;left:6%;bottom:-4%;display:flex;align-items:flex-end;gap:2px;z-index:2}
+.inpic img{height:clamp(150px,34vh,360px);width:auto;filter:drop-shadow(3px 3px 0 var(--ink))}
+.inpic em{position:absolute;left:100%;bottom:22%;margin-left:8px;white-space:nowrap;font-style:normal;font-weight:800;font-size:.8rem;background:var(--butter);border:2.5px solid var(--ink);border-radius:999px;padding:.2em .8em;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--ink)}
+.bigpic .place{left:auto;right:16px}
+#duelo .jury .fig{gap:4px;max-width:34vw}
+#duelo .jury .bub{position:absolute;bottom:100%;left:10%;max-width:none;width:80%;margin:0 0 14px}
+#duelo .jury .bub::after{left:50%;right:auto;top:auto;bottom:-12px;margin:0 0 0 -9px;border:3px solid var(--ink);border-top:0;border-left:0}
+#duelo .jury img{height:clamp(150px,30vh,300px)}
+.cc img{height:clamp(130px,28vh,340px)}.cc.big img{height:clamp(160px,36vh,440px)}
+.inpic em{left:50%;bottom:100%;margin:0 0 6px;transform:translateX(-50%) rotate(-4deg)}
+.votes{align-items:flex-end}.votes .btn{align-self:center}
+.jury{display:flex;align-items:flex-end;gap:2px}
+.jury img{height:clamp(110px,20vh,220px);width:auto;filter:drop-shadow(3px 3px 0 var(--ink))}
+.jury img{height:clamp(90px,16vh,200px)}

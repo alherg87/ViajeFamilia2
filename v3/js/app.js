@@ -3,13 +3,13 @@
   var $ = V2.$, $$ = V2.$$, calm = V2.calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
   var sfx = function (n) { V2.audio.sfx(n); }, rnd = function (a, b) { return a + Math.random() * (b - a); };
   gsap.registerPlugin(SplitText);
-  var NAMES = { intro: 'Portada', vale: 'El vale', globo: 'El mapa', m1: 'Marrakech', m2: 'Marrakech · el plan', m3: 'Marrakech · el regateo', m4: 'Marrakech · el desierto', m5: 'Marrakech · la maleta', l1: 'Londres', l2: 'Londres · el plan', l3: 'Londres · el guardia', l4: 'Londres · el jazz', l5: 'Londres · la maleta', duelo: 'La votación' };
+  var NAMES = { intro: 'Portada', vale: 'El vale', globo: 'El mapa', m1: 'Marrakech', m9: 'Marrakech · los viajeros', l9: 'Londres · los viajeros', m2: 'Marrakech · el plan', m3: 'Marrakech · el regateo', m4: 'Marrakech · el desierto', m5: 'Marrakech · la maleta', l1: 'Londres', l2: 'Londres · el plan', l3: 'Londres · el guardia', l4: 'Londres · el jazz', l5: 'Londres · la maleta', duelo: 'La votación' };
   var VEIL = { m1: ['#E2683C', '#fff', 'Rumbo a', 'Marrakech'], l1: ['#E8352B', '#fff', 'Rumbo a', 'Londres'], duelo: ['#FFD84D', '#24172E', 'Y ahora…', '¿Dónde nos vamos?'], globo: ['#A9D4FF', '#24172E', 'De vuelta al', 'mapa'] };
   var cur = null, busy = false, lx = null, ly = null;
 
   /* Recorrido de cada capítulo: cada juego va justo después de su día */
-  var CH = { m: [['m1'], ['m2', 0], ['m2', 1], ['m2', 2], ['m2', 3]], l: [['l1'], ['l2', 0], ['l2', 1], ['l2', 2], ['l2', 3]] };
-  var LABEL = { m2: 'Día siguiente →', l2: 'Día siguiente →', m3: 'Al zoco, a regatear →', m4: 'Al desierto →', m5: 'A hacer la maleta →', l3: 'A Buckingham →', l4: 'Al club de jazz →', l5: 'A hacer la maleta →' };
+  var CH = { m: [['m1'], ['m9'], ['m2', 0], ['m2', 1], ['m2', 2], ['m2', 3]], l: [['l1'], ['l9'], ['l2', 0], ['l2', 1], ['l2', 2], ['l2', 3]] };
+  var LABEL = { m9: 'Conocer a los viajeros →', l9: 'Conocer a los viajeros →', m2: 'Día siguiente →', l2: 'Día siguiente →', m3: 'Al zoco, a regatear →', m4: 'Al desierto →', m5: 'A hacer la maleta →', l3: 'A Buckingham →', l4: 'Al club de jazz →', l5: 'A hacer la maleta →' };
   var pos = 0;
   function chap(id) { return /^[ml]\d$/.test(id || '') ? id[0] : null; }
   function locate(id, day) { var list = CH[chap(id)]; for (var i = 0; i < list.length; i++) if (list[i][0] === id && (list[i][1] === undefined || list[i][1] === (day || 0))) return i; return 0; }
@@ -205,6 +205,7 @@
       trip.style.setProperty('--tsky', d.sky); trip.style.setProperty('--tsilc', d.silc);
       $('#tsilUse').setAttribute('href', d.sil); $('#tName').textContent = d.name; $('#tP').textContent = d.msg; $('#tLabel').textContent = 'Embarcando: mamá, papá, Alberto y Bea';
       $('#voteSay').textContent = '¡Team ' + d.name + '! Avisad a Alberto y Bea.';
+      $$('.tpax img').forEach(function (im, i) { im.src = 'img/' + ['mama', 'papa', 'alberto', 'bea'][i] + (k === 'londres' ? '-l' : '') + '.png'; });
       trip.classList.add('on');
       gsap.set('.tpax', { display: 'flex' }); gsap.set('.tpax li', { x: 0, y: 0, scale: 1, opacity: 1 }); gsap.set('.tw', { scale: 0 }); gsap.set(plane, { x: 0, y: 0, rotation: 0 });
       gsap.set('.tdest', { opacity: 0 }); gsap.set('.tsil', { yPercent: 125 }); gsap.set('.tground', { backgroundColor: '#CFE3F7' }); gsap.set('#tMsg', { visibility: 'hidden', scale: 0.5, opacity: 0 }); gsap.set('#tLabel', { opacity: 1 });
